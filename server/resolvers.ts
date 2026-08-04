@@ -1,3 +1,4 @@
+
 import { productFootprintFixtures } from './fixtures';
 
 type ProductFootprintsArgs = {
@@ -7,6 +8,12 @@ type ProductFootprintsArgs = {
 
 type ProductFootprintArgs = {
   id: string;
+};
+
+type ReviewProductFootprintArgs = {
+  id: string;
+  status: 'PENDING' | 'APPROVED' | 'REJECTED';
+  comment?: string;
 };
 
 export const resolvers = {
@@ -30,4 +37,22 @@ export const resolvers = {
         })
       },
   },
+
+  Mutation: {
+    reviewProductFootprint: (_: unknown, args: ReviewProductFootprintArgs) => {
+      // find the product, and update it with the comment/status
+      const { id, comment, status} = args;
+
+      const product = productFootprintFixtures.find((prod) => prod.id === id);
+      if(!product) throw new Error(`no product found ${id}`);
+
+      product.status = status;
+      product.reviewComment = comment ?? null
+
+      return product
+
+    
+    },
+  },
 };
+

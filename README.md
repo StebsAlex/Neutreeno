@@ -12,7 +12,7 @@ Both need to run at the same time, in separate terminals.
 
 ## Completed scope
 
-- [fill in: which parts of the required journey are done — browse, filter by status, inspect detail, approve/reject, etc.]
+- completed so far:  browse, filter by status, inspect detail, comment, approve/reject, etc
 - [fill in: which minimum-completion-bar items are done — list view fields, loading/empty/error states, etc.]
 
 ## Trade-offs
@@ -20,7 +20,7 @@ Both need to run at the same time, in separate terminals.
 
 I have decided to make some of these changes with the time constraint
 - using plain Use Effect, instead of using Router(React Router) for the navigation of Product 
--  why status filter server-side vs client-side, anything you deliberately kept simple]
+-  why status filter server-side vs client-side, anything you deliberately kept simple
 
 ## Future improvements
 
