@@ -15,27 +15,20 @@ export function ListView({ status, onSelect }: ListViewProps) {
   if (!data?.productFootprints.length) return <p>No submissions found.</p>;
 
   return (
-    <table>
-      <thead>
-        <tr>
-          <th>Product</th>
-          <th>Supplier</th>
-          <th>Status</th>
-          <th>Emissions</th>
-          <th>Uncertainty</th>
-        </tr>
-      </thead>
-      <tbody>
-        {data.productFootprints.map((item) => (
-           <tr key={item.id} onClick={() => onSelect(item.id)}>
-            <td>{item.productName}</td>
-            <td>{item.supplierName}</td>
-            <td>{item.status}</td>
-            <td>{item.emissionsValue} {item.emissionsUnit}</td>
-            <td>{item.uncertainty}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <div className="card-grid">
+    {data.productFootprints.map((item) => (
+      <div key={item.id} className="card" onClick={() => onSelect(item.id)}>
+        <div className="card-header">
+          <p style={{ fontWeight: 500, margin: 0 }}>{item.productName}</p>
+          <span className={`badge badge-${item.status.toLowerCase()}`}>{item.status}</span>
+        </div>
+        <p style={{ fontSize: 13, color: 'var(--text)', margin: '0 0 8px' }}>{item.supplierName}</p>
+        <p style={{ fontSize: 18, fontWeight: 500, margin: '0 0 4px' }}>
+          {item.emissionsValue} <span style={{ fontSize: 12, fontWeight: 400 }}>{item.emissionsUnit}</span>
+        </p>
+        <p style={{ fontSize: 12, color: 'var(--text)', margin: 0 }}>±{item.uncertainty * 100}% uncertainty</p>
+      </div>
+    ))}
+  </div>
   );
 }

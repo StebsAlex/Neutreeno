@@ -3,16 +3,25 @@ type FilterBarProps = {
     onChange: (status: string | undefined) => void;
   };
   
+  const OPTIONS = [
+    { label: 'All', value: undefined },
+    { label: 'Pending', value: 'PENDING' },
+    { label: 'Approved', value: 'APPROVED' },
+    { label: 'Rejected', value: 'REJECTED' },
+  ];
+
   export function FilterBar({ status, onChange }: FilterBarProps) {
     return (
-      <select
-        value={status ?? ''}
-        onChange={(e) => onChange(e.target.value || undefined)}
-      >
-        <option value="">All</option>
-        <option value="PENDING">Pending</option>
-        <option value="APPROVED">Approved</option>
-        <option value="REJECTED">Rejected</option>
-      </select>
+      <div className="filter-bar">
+      {OPTIONS.map((option) => (
+        <button
+          key={option.label}
+          className={`filter-pill ${status === option.value ? 'active' : ''}`}
+          onClick={() => onChange(option.value)}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
     );
   } 

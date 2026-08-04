@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { FilterBar } from './components/FilterBar'
 import { ListView } from './components/ListView'
 import { DetailView } from './components/DetailView'
+import './App.css'
 
 function App() {
   const [status, setStatus] = useState<string | undefined>(undefined);

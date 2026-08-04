@@ -27,22 +27,28 @@ export function DetailView({ id, onBack }: DetailViewProps) {
   const item = data.productFootprint;
 
   return (
-    <div>
-      <button onClick={onBack}>Back</button>
-      <h2>{item.productName}</h2>
-      <p>Supplier: {item.supplierName}</p>
-      <p>Status: {item.status}</p>
-      <p>Emissions: {item.emissionsValue} {item.emissionsUnit}</p>
-      <p>Uncertainty: {item.uncertainty}</p>
-      <p>Submitted: {item.submittedAt}</p>
-      <p>Review comment: {item.reviewComment ?? 'None'}</p>
+    <div className="detail-card">
+      <button onClick={onBack} style={{ marginBottom: 16 }}>Back</button>
+      <div className="detail-header">
+        <h2 style={{ margin: 0 }}>{item.productName}</h2>
+        <span className={`badge badge-${item.status.toLowerCase()}`}>{item.status}</span>
+      </div>
+      <p className="detail-field">Supplier: {item.supplierName}</p>
+      <p className="detail-field">Emissions: {item.emissionsValue} {item.emissionsUnit}</p>
+      <p className="detail-field">Uncertainty: ±{item.uncertainty * 100}%</p>
+      <p className="detail-field">Submitted: {item.submittedAt}</p>
+      <p className="detail-field">Review comment: {item.reviewComment ?? 'None'}</p>
+  
       <textarea
         value={comment}
         onChange={(e) => setComment(e.target.value)}
         placeholder="Optional comment"
+        style={{ width: '100%', marginTop: 8, marginBottom: 12 }}
       />
-      <button disabled={reviewing} onClick={() => handleReview('APPROVED')}>Approve</button>
-      <button disabled={reviewing} onClick={() => handleReview('REJECTED')}>Reject</button>
+      <div style={{ display: 'flex', gap: 8 }}>
+        <button className="btn-approve" disabled={reviewing} onClick={() => handleReview('APPROVED')}>Approve</button>
+        <button className="btn-reject" disabled={reviewing} onClick={() => handleReview('REJECTED')}>Reject</button>
+      </div>
     </div>
   );
 }
