@@ -28,7 +28,13 @@ I have decided to make some of these changes with the time constraint
 
 ## Future improvements
 
-[fill in — things you'd do with more time: search, risk flags, accessibility pass, etc. — the brief's "nice-to-haves" list is a good source]
+- Search by product/supplier name 
+- Risk flags for high-emissions/high-uncertainty submissions 
+- An accessibility pass — semantic buttons/links
+- React Router — real URLs per submission for deep-linking and browser back/forward support, instead of local component state.
+- Pagination/sorting once the dataset grows beyond a handful of rows.
+- A test suite — resolver unit tests, and component tests for the filter and review flows.
+
 
 ## AI usage
 what you used AI for:
